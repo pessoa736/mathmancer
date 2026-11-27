@@ -75,7 +75,12 @@ gameC:add_screen{
             cameraId = 0,
         }
           
-        if not global.font then global.font = Text.load("./src/fonts/Comic Sans MS.ttf") end
+        -- optional font (FPS counter only): put any .ttf at this path; without it the counter is skipped
+        if global.font == nil then
+            local fontPath = "./src/fonts/font.ttf"
+            local f = io.open(fontPath, "rb")
+            if f then f:close(); global.font = Text.load(fontPath) else global.font = false end
+        end
         if not global.floor then global.floor = Texture.load("./src/sprites/floor.png") end
 
         if not self._virtual_diag then self._virtual_diag =  math.floor(math.sqrt(240*240 + 136*136)) end
@@ -99,7 +104,7 @@ gameC:add_screen{
 
         Render.begin_ui(scrW, scrH)
 
-        global.font:draw(math.floor(Time.fps()), 0, 0, colors["white"])
+        if global.font then global.font:draw(math.floor(Time.fps()), 0, 0, colors["white"]) end
         Render.end_ui()
 
         

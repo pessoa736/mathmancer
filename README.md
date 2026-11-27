@@ -21,7 +21,7 @@ Enemies, shooting and the gun have sprites but no working gameplay.
 
 All sprites in `src/sprites/` were drawn by me.
 
-The font in `src/fonts/` (Comic Sans MS) is a Microsoft font, not mine, and is not covered by this repository's license.
+No font is included. The FPS counter is drawn only if you put a `.ttf` file at `src/fonts/font.ttf`; without it the counter is skipped.
 
 ## Running
 
